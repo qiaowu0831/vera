@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="logo/vera-icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
@@ -40,9 +40,9 @@
     <div class="how">
       <div id="key"></div>
       <div class="four">
-        <div><h3>One spoke per trait</h3><p>Each plot shows the same 32 traits in the same place. Traits that behave alike across indices are neighbours.</p></div>
+        <div><h3>One spoke per trait</h3><p>Every plot has the same order. Clockwise from the top, traits are ranked by how many CpGs have been reported for them, from smoking (11,841) to substance use (16).</p></div>
         <div><h3>Further out means more</h3><p>The more CpGs of the index have been reported for a trait, compared with chance, the further out the shape reaches.</p></div>
-        <div><h3>Names mark enriched traits</h3><p>A filled dot and a name mean that the trait is enriched after correction for all 32 traits. Point at any spoke to see the others.</p></div>
+        <div><h3>Three kinds of names</h3><p>Traits above chance are named. <b>Bold</b> with a filled dot: enriched after correction for all 32 traits. Regular with an open dot: p &lt; .05 before correction. Grey: above chance, but not significant.</p></div>
         <div><h3>Similar indices</h3><p>Each index is compared with all others across the 32 traits. The three with the highest correlation are listed.</p></div>
       </div>
     </div>
@@ -68,7 +68,7 @@
     <p class="copyright">Copyright 2026, Qiao Wu, who created and maintains Vera.</p>
   </div>
 </footer>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

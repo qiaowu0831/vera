@@ -13,18 +13,19 @@ const shape = (d, cx, cy, R) => d.z.map((z, i) => at(cx, cy, rad(z, R), i).join(
 
 const mini = d => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="disk" cx="50" cy="50" r="${f1(rad(1.645, 46))}"/><circle class="edge" cx="50" cy="50" r="46"/><polygon class="area" points="${shape(d, 50, 50, 46)}"/></svg>`;
 
-/* Names of the enriched traits stand beside the ring; on each side they are moved apart until none overlap. */
+/* Every trait above chance (outside the dashed ring) is named beside the ring: n2 = enriched, n1 = p < .05 before correction, n0 = above chance only.
+   On each side the names are moved apart until none overlap. */
 function names(d, cx, cy, R, H) {
   const step = 18.5, out = [];
   for (const right of [true, false]) {
-    let L = d.s.map((s, i) => ({ i, s })).filter(o => o.s === 2 && (o.i < N / 2) === right).map(o => ({ ...o, want: cy + (R + 15) * Math.sin(angle(o.i)) })).sort((a, b) => a.want - b.want);
+    let L = d.s.map((s, i) => ({ i, s })).filter(o => d.z[o.i] > 0 && (o.i < N / 2) === right).map(o => ({ ...o, want: cy + (R + 15) * Math.sin(angle(o.i)) })).sort((a, b) => a.want - b.want);
     const G = L.map(o => ({ items: [o], y: o.want }));      // groups of touching names, centred on where they want to be
     const place = g => { g.y = g.items.reduce((s, o, k) => s + o.want - k * step, 0) / g.items.length; g.y = Math.max(9, Math.min(H - 9 - (g.items.length - 1) * step, g.y)); };
     G.forEach(place);
     for (let k = 1; k < G.length;) { const a = G[k - 1], b = G[k]; if (a.y + a.items.length * step > b.y) { a.items.push(...b.items); place(a); G.splice(k, 1); k = Math.max(1, k - 1); } else k++; }
     for (const g of G) g.items.forEach((o, k) => {
       const y = g.y + k * step, dy = Math.abs(y - cy), e = R + 15, x = cx + (right ? 1 : -1) * Math.max(6, dy < e ? Math.sqrt(e * e - dy * dy) : 0), [sx, sy] = at(cx, cy, R, o.i);
-      out.push(`<path class="lead" d="M${sx} ${sy}L${f1(x)} ${f1(y)}"/><text class="name" data-i="${o.i}" x="${f1(x + (right ? 4 : -4))}" y="${f1(y + 4.7)}" text-anchor="${right ? "start" : "end"}">${esc(T[o.i].short)}</text>`);
+      out.push(`<path class="lead" d="M${sx} ${sy}L${f1(x)} ${f1(y)}"/><text class="name n${o.s}" data-i="${o.i}" x="${f1(x + (right ? 4 : -4))}" y="${f1(y + 4.7)}" text-anchor="${right ? "start" : "end"}">${esc(T[o.i].short)}</text>`);
     });
   }
   return out.join("");
@@ -80,8 +81,8 @@ const tip = $("#tip"); let live = null;
 function show(art, i) {
   const d = byId[art.id], svg = $(".plot svg", art); if (live && live.art !== art) hideTip();
   live = { art, i }; $$(".spoke", svg).forEach((e, k) => e.classList.toggle("on", k === i)); $$("circle[class^=d]:not(.disk)", svg).forEach((e, k) => e.classList.toggle("big", k === i && d.s[k] > 0));
-  $$(".name", art).forEach(e => e.classList.toggle("on", +e.dataset.i === i)); svg.classList.toggle("dim", d.s[i] === 2);
-  tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} CpGs, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : "Not enriched"}`;
+  $$(".name", art).forEach(e => e.classList.toggle("on", +e.dataset.i === i)); svg.classList.toggle("dim", d.z[i] > 0);
+  tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} CpGs, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : d.z[i] > 0 ? "Above chance, not significant" : "Not above chance"}`;
   tip.hidden = false; const b = svg.getBoundingClientRect(), [cx, cy, R] = svg.dataset.c.split(",").map(Number), k = b.width / svg.viewBox.baseVal.width, [x, y] = at(cx, cy, rad(d.z[i], R), i), t = tip.getBoundingClientRect();
   let left = b.left + x * k + 16, top = b.top + y * k - t.height - 12; if (left + t.width > document.documentElement.clientWidth - 8) left = Math.max(8, b.left + x * k - t.width - 16); if (top < 56) top = b.top + y * k + 16;
   tip.style.left = left + scrollX + "px"; tip.style.top = top + scrollY + "px";
@@ -139,5 +140,5 @@ addEventListener("hashchange", () => reveal(decodeURIComponent(location.hash.sli
 /* Start */
 $("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a href="#${esc(d.id)}" style="--c:${d.colour}">${mini(d)}${esc(d.name).replace(/([a-z\d])(?=[A-Z][a-z])/g, "$1<wbr>")}</a>`).join("");
 list.innerHTML = I.map(section).join("");
-const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => o[0] === 2); $(".plot", a).innerHTML = spider(d, wide.matches) + (wide.matches || !on.length ? "" : `<div class="names" aria-label="Enriched traits">${on.map(o => `<button type="button" class="name" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
+const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + (wide.matches || !on.length ? "" : `<div class="names" aria-label="Traits above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
 wide.addEventListener("change", draw); key(); draw(); apply(); if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();

@@ -19,6 +19,8 @@ Indices can be filtered by category, by what they were trained on, and by tissue
 * **Test.** One-sided exact hypergeometric test for each index and trait. The comparison group is all reported CpGs that the index could have selected, given the array it was trained on. Benjamini-Hochberg correction for the 32 traits of each index. An enriched trait has at least two CpGs and a corrected p < .05.
 * **Large indices.** For indices with more than 5,000 CpGs, the 2,000 CpGs with the largest weights are used.
 * **Distance from the centre.** The mid-p value on a z scale, from -3 in the centre to 10 at the outer ring. Values below -1.645 are drawn at -1.645, and values above 10 at 10.
+* **Order.** The same in every plot: clockwise from the top, by the number of CpGs reported for the trait, largest first. The order does not depend on the results.
+* **Names.** All traits above chance (z > 0) are named. Bold: enriched after correction. Regular: p < .05 before correction. Grey: above chance, but not significant.
 * **Similarity.** Pearson correlation of the 32 z values of two indices.
 
 ## What the plots do not show

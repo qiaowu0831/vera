@@ -78,7 +78,7 @@ details{font-size:15px;margin-top:14px;grid-column:1/-1}summary{cursor:pointer;c
 .zero{fill:none;stroke:var(--chance);stroke-width:1.1;stroke-dasharray:4 3}
 .area{fill:var(--k);fill-opacity:.35;stroke:var(--k);stroke-width:2.2;stroke-linejoin:round}
 .d2{fill:var(--k)}.d1{fill:var(--card);stroke:var(--k);stroke-width:1.9}.d0{fill:none}.big{stroke:var(--ink);stroke-width:1.6}
-.name{font-size:14px;font-weight:500;fill:var(--ink);cursor:default}.lead{stroke:var(--ring);stroke-width:.9;fill:none}
+.name{font-size:14px;fill:var(--soft);cursor:default}.n1{fill:var(--ink)}.n2{fill:var(--ink);font-weight:600}.names .n0{color:var(--soft)}.names .n2{border-color:var(--ink)}.lead{stroke:var(--ring);stroke-width:.9;fill:none}
 .over{fill:none;stroke:light-dark(var(--o),color-mix(in oklab,var(--o),#fff 34%));stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1 4.5;stroke-linecap:round}
 .dim .name{opacity:.28}.dim .name.on{opacity:1}
 #key svg{display:block;width:100%;height:auto;overflow:visible}#key text{font-size:14px;fill:var(--ink)}#key .area,#key .d2,#key .d1{--k:light-dark(#2b4d7d,#84cfd1)}
