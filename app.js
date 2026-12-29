@@ -1,8 +1,8 @@
 "use strict";
 /* The GO page loads go-data.js after data.js: same indices, other results. WORDS holds the words that differ between the two pages. */
 const go = typeof GO === "object", T = go ? GO.traits : VERA.traits, I = go ? VERA.indices.filter(d => GO.indices[d.id]).map(d => ({ ...d, ...GO.indices[d.id] })) : VERA.indices;
-const WORDS = go ? { trait: "process", traits: "processes", unit: "genes", Unit: "Genes", col: "Genes in the process", far: "Further out: more genes in the process than expected by chance", tested: "Genes at its CpGs with a known GO process" }
-  : { trait: "trait", traits: "traits", unit: "CpGs", Unit: "CpGs", col: "CpGs reported in all studies", far: "Further out: more CpGs reported for the trait than expected by chance", tested: "Reported for any trait in the studies used here" };
+const WORDS = go ? { trait: "process", traits: "processes", unit: "genes", Unit: "Genes", col: "Genes in the process", far: "Further out: more genes in the process than expected by chance", counted: "Genes", unitTip: "genes", tested: "Genes at these CpGs with a known GO process" }
+  : { trait: "trait", traits: "traits", unit: "CpGs", Unit: "CpGs", col: "CpGs reported in all studies", far: "Further out: more CpGs reported for the trait than expected by chance", counted: "Reported CpGs", unitTip: "reported CpGs", tested: "Linked to at least one trait in the 769 studies" };
 const N = T.length, byId = Object.fromEntries(I.map(d => [d.id, d]));
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -76,7 +76,7 @@ function section(d) {
   <dl><dt>Trained on</dt><dd>${esc(d.outcome)}</dd><dt>Trained in</dt><dd>${esc(d.trained)}</dd><dt>Method</dt><dd>${esc(d.method)}</dd>
   <dt>Paper</dt><dd>${versions(d, (p, doi) => !doi.startsWith("10.") ? esc(p.title) : `${esc(p.title)}. ${esc(p.journal)}, ${p.year}.<br><a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">doi.org/${esc(doi)}</a>`)}</dd>
   <dt>Authors</dt><dd class="authors">${versions(d, (p, doi, k) => authors(p, k))}</dd>
-  <dt>CpGs</dt><dd>${num(d.cpgs)} in the index</dd><dt>${WORDS.Unit} tested</dt><dd>${num(d.tested)}${d.used < d.cpgs ? go ? `, from the ${num(d.used)} CpGs with the largest weights` : ` of the ${num(d.used)} with the largest weights` : ""}<small>${WORDS.tested}</small></dd>
+  <dt>CpGs</dt><dd>${num(d.cpgs)} in the index${d.used < d.cpgs ? `<small>The ${num(d.used)} with the largest weights are looked up</small>` : ", all looked up"}</dd><dt>${WORDS.counted}</dt><dd>${num(d.tested)}<small>${WORDS.tested}</small></dd>
   <dt>Most similar</dt><dd><ul class="sims">${d.similar.map(([k, r]) => `<li class="sim" style="--c:${byId[k].colour}"><a href="#${esc(k)}">${esc(byId[k].name)}</a><span>r = ${r.toFixed(2).replace(/^0/, "")}</span><button type="button" data-cmp="${esc(k)}" aria-pressed="false" aria-label="Show ${esc(byId[k].name)} in this plot">Overlay</button></li>`).join("")}</ul>${none ? `<small>No ${WORDS.trait} stands out here, so similarity rests on small differences.</small>` : ""}</dd>
   ${d.note ? `<dt>Note</dt><dd>${esc(d.note)}</dd>` : ""}</dl></div>
   <details><summary>All ${N} ${WORDS.traits} as a table</summary><div class="scroll"></div></details></article>`;
@@ -93,7 +93,7 @@ function show(art, i) {
   const d = byId[art.id], svg = $(".plot>svg", art); if (live && live.art !== art) hideTip();
   live = { art, i }; $$(".spoke", svg).forEach((e, k) => e.classList.toggle("on", k === i)); $$("circle[class^=d]:not(.disk)", svg).forEach((e, k) => e.classList.toggle("big", k === i && d.s[k] > 0));
   $$(".name", art).forEach(e => e.classList.toggle("on", +e.dataset.i === i)); svg.classList.toggle("dim", d.z[i] > 0);
-  tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} ${WORDS.unit}, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : d.z[i] > 0 ? "Above chance, not significant" : "Not above chance"}`;
+  tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} ${WORDS.unitTip}, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : d.z[i] > 0 ? "Above chance, not significant" : "Not above chance"}`;
   tip.hidden = false; const b = svg.getBoundingClientRect(), [cx, cy, R] = svg.dataset.c.split(",").map(Number), k = b.width / svg.viewBox.baseVal.width, [x, y] = at(cx, cy, rad(d.z[i], R), i), t = tip.getBoundingClientRect();
   let left = b.left + x * k + 16, top = b.top + y * k - t.height - 12; if (left + t.width > document.documentElement.clientWidth - 8) left = Math.max(8, b.left + x * k - t.width - 16); if (top < 56) top = b.top + y * k + 16;
   tip.style.left = left + scrollX + "px"; tip.style.top = top + scrollY + "px";
