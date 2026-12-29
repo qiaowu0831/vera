@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="logo/vera-icon.svg?v=2">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header>
@@ -43,7 +43,7 @@
       <div id="key"></div>
       <div class="four">
         <div><h3>One spoke per process</h3><p>Every plot has the same order. Clockwise from the top, processes are ranked by how many genes they have, from signaling (4,636) to cilium organization (367).</p></div>
-        <div><h3>Further out means more</h3><p>The more genes of the index belong to a process, compared with chance, the further out the shape reaches. Each gene counts once.</p></div>
+        <div><h3>Further out means more</h3><p>The more genes of the index belong to a process, compared with chance, the further out the shape reaches. Each gene counts once. The edge is p = .00003, the strongest result of any epigenetic clock. Three stronger results of CellDRIFT are drawn at the edge.</p></div>
         <div><h3>Three kinds of names</h3><p>Processes above chance are named. <b>Bold</b> with a filled dot: enriched after correction for all 32 processes. Regular with an open dot: p &lt; .05 before correction. Grey: above chance, but not significant.</p></div>
         <div><h3>Similar indices</h3><p>Each index is compared with all others across the 32 processes. The three with the highest correlation are listed.</p></div>
       </div>
@@ -75,6 +75,6 @@
 </footer>
 <script src="data.js?v=4"></script>
 <script src="go-data.js?v=1"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

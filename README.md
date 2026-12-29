@@ -33,6 +33,7 @@ Each index has the name used by the authors who developed it. If their paper giv
 * **Genes instead of CpGs.** Genes come from the Illumina annotation. CpGs with more than three genes are left out. Each gene counts once per index, and only genes with a known process count. An index needs at least ten such genes, which leaves out the Zhang mortality risk score.
 * **Test.** One-sided exact test against random CpGs that the index could have selected, with the same number of genes. Genes with many CpGs are reached more often by chance, and the test accounts for this. An enriched process has at least two genes and a corrected p < .05.
 * **Order.** By the number of genes of the process, largest first.
+* **Scale.** The edge of the plots is the strongest result of any epigenetic clock (p = .00003). Three stronger results of CellDRIFT are drawn at the edge.
 
 Gene Ontology data: Ashburner et al., 2000 (https://doi.org/10.1038/75556), https://geneontology.org, CC BY 4.0.
 
