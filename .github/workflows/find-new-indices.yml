@@ -1,0 +1,44 @@
+name: Look for new epigenetic indices
+
+on:
+  schedule:
+    - cron: "37 5 2 * *"    # on the second of every month, 05:37 UTC
+  workflow_dispatch:         # or start it by hand from the Actions tab
+    inputs:
+      start:
+        description: "First day, for example 2026-12-01. Empty: since the last search"
+        required: false
+      end:
+        description: "Last day. Empty: yesterday"
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: find-new-indices
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search papers and preprints
+        run: python3 -u tools/find_new_indices.py "$START" "$END"
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+      - name: Open an issue with the list
+        run: |
+          if [ -s issue.md ]; then
+            gh issue create --title "New epigenetic indices to check, $(date +'%B %Y')" --body-file issue.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Remember what has been listed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/found.json
+          git diff --cached --quiet || (git commit -m "Look for new epigenetic indices" && git push)
