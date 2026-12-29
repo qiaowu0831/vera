@@ -37,6 +37,12 @@ Each index has the name used by the authors who developed it. If their paper giv
 
 Gene Ontology data: Ashburner et al., 2000 (https://doi.org/10.1038/75556), https://geneontology.org, CC BY 4.0.
 
+## Monthly search for new indices
+
+On the second of every month, a job on GitHub (`.github/workflows/find-new-indices.yml`) looks for papers and preprints that may present a new epigenetic index. It searches everything on DNA methylation that Europe PMC has listed since the last search, judges titles and abstracts by simple rules, and opens an issue with the papers to check. Papers that are already on the site or were listed before are left out.
+
+Nothing is added to the site by itself. An index needs available weights, a check of how it was trained, and a new run of the test. To search other dates, open the Actions tab, choose "Look for new epigenetic indices", and enter the first and last day.
+
 ## What the plots do not show
 
 They do not show what causes what, or how well an index predicts a trait. The direction and size of the weights are not used, one CpG can count for several traits, and some traits rest on few or small studies. All studies are in blood, so results for indices from other tissues need more care. The Gene Ontology page shows what the genes near the CpGs are known for, not that the CpGs change these genes.
@@ -47,6 +53,7 @@ They do not show what causes what, or how well an index predicts a trait. The di
 |---|---|
 | `index.html`, `go.html`, `style.css`, `app.js` | The two pages. No build step and no external libraries. |
 | `data.js` | Results and paper details for each index. No weights and no CpG lists. |
+| `tools/find_new_indices.py` | The monthly search for new indices. `updates/found.json` holds what has been listed. |
 | `go-data.js` | Results for the Gene Ontology page. No weights, no CpG lists and no gene names. |
 | `logo/` | Icon |
 
