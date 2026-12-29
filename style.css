@@ -65,8 +65,8 @@ article:first-child{border-top:0}
 .info>.long{color:var(--soft);margin:3px 0 0}
 .sum{margin:14px 0 0;text-wrap:pretty}
 dl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:7px 16px;margin:18px 0 0;font-size:15px;line-height:1.45}dt{color:var(--soft)}dd small{display:block;font-size:14px;color:var(--soft)}
-dd a{overflow-wrap:anywhere}
-.sims{list-style:none;margin:0;padding:0}.sim{display:flex;gap:10px;align-items:baseline}.sim+.sim{margin-top:2px}.sim span{color:var(--soft);font-variant-numeric:tabular-nums}
+dd a{overflow-wrap:anywhere}.v+.v{margin-top:9px}
+.sims{list-style:none;margin:0;padding:0}.sim{display:flex;gap:10px;align-items:baseline}.sim+.sim{margin-top:4px}.sim span,.sim button{flex:none;white-space:nowrap}.sim span{color:var(--soft);font-variant-numeric:tabular-nums}
 .sim button{margin-left:auto;font-size:14px;color:var(--soft)}.sim button:hover{color:var(--ink)}.sim button[aria-pressed=true]{color:var(--k);font-weight:500}
 .names{font-size:14px;line-height:1.5;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 6px}.names button{border:1px solid var(--line);border-radius:20px;padding:2px 11px}
 .names button.on{border-color:var(--k)}

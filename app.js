@@ -54,17 +54,19 @@ function summary(d) {
   if (!n) return `None of the ${N} traits is enriched.`;
   return `${n} of ${N} traits ${n === 1 ? "is" : "are"} enriched${n < 4 ? ":" : ", led by"} ${on.slice(0, 3).map(i => low(T[i].name)).join(", ")}.`;
 }
-function authors(p, all) {
+/* An index has one paper, or one per version when versions share a section */
+const versions = (d, f) => d.papers.map(([v, doi], k) => `<div class="v">${v ? `<b>${esc(v)}</b><br>` : ""}<span>${f(VERA.papers[doi], doi, k)}</span></div>`).join("");
+function authors(p, k, all) {
   const a = p.authors; if (all || a.length <= 8) return esc(a.join(", "));
-  return `${esc(a.slice(0, 5).join(", "))}, ... ${esc(a[a.length - 1])} <button type="button" class="text" data-authors>Show all ${a.length}</button>`;
+  return `${esc(a.slice(0, 5).join(", "))}, ... ${esc(a[a.length - 1])} <button type="button" class="text" data-authors="${k}">Show all ${a.length}</button>`;
 }
 function section(d) {
-  const p = VERA.papers[d.doi], none = !d.s.includes(2);
+  const none = !d.s.includes(2);
   return `<article id="${esc(d.id)}" style="--c:${d.colour}"><div class="plot"></div><div class="info">
   <h2>${esc(d.name)}</h2><p class="long">${esc(d.long)}</p><p class="sum">${esc(summary(d))}</p>
   <dl><dt>Trained on</dt><dd>${esc(d.outcome)}</dd><dt>Trained in</dt><dd>${esc(d.trained)}</dd><dt>Method</dt><dd>${esc(d.method)}</dd>
-  <dt>Paper</dt><dd>${esc(p.title)}. ${esc(p.journal)}, ${p.year}.<br><a href="https://doi.org/${esc(d.doi)}" target="_blank" rel="noopener">doi.org/${esc(d.doi)}</a></dd>
-  <dt>Authors</dt><dd class="authors">${authors(p)}</dd>
+  <dt>Paper</dt><dd>${versions(d, (p, doi) => `${esc(p.title)}. ${esc(p.journal)}, ${p.year}.<br><a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">doi.org/${esc(doi)}</a>`)}</dd>
+  <dt>Authors</dt><dd class="authors">${versions(d, (p, doi, k) => authors(p, k))}</dd>
   <dt>CpGs</dt><dd>${num(d.cpgs)} in the index</dd><dt>CpGs tested</dt><dd>${num(d.tested)}${d.used < d.cpgs ? ` of the ${num(d.used)} with the largest weights` : ""}<small>Reported for any trait in the studies used here</small></dd>
   <dt>Most similar</dt><dd><ul class="sims">${d.similar.map(([k, r]) => `<li class="sim" style="--c:${byId[k].colour}"><a href="#${esc(k)}">${esc(byId[k].name)}</a><span>r = ${r.toFixed(2).replace(/^0/, "")}</span><button type="button" data-cmp="${esc(k)}" aria-pressed="false" aria-label="Show ${esc(byId[k].name)} in this plot">Overlay</button></li>`).join("")}</ul>${none ? `<small>No trait stands out here, so similarity rests on small differences.</small>` : ""}</dd>
   ${d.note ? `<dt>Note</dt><dd>${esc(d.note)}</dd>` : ""}</dl></div>
@@ -107,7 +109,7 @@ const pressed = art => $("[data-cmp][aria-pressed=true]", art)?.dataset.cmp;
 list.addEventListener("click", e => {
   const art = e.target.closest("article"); if (!art) return; const c = e.target.closest("[data-cmp]"), n = e.target.closest(".names button");
   if (c) { const on = c.getAttribute("aria-pressed") === "true"; $$("[data-cmp]", art).forEach(b => b.setAttribute("aria-pressed", b === c && !on)); overlay(art, on ? "" : c.dataset.cmp); }
-  else if (e.target.matches("[data-authors]")) e.target.closest("dd").innerHTML = authors(VERA.papers[byId[art.id].doi], true);
+  else if (e.target.matches("[data-authors]")) { const k = +e.target.dataset.authors; e.target.closest("span").innerHTML = authors(VERA.papers[byId[art.id].papers[k][1]], k, true); }
   else if (n) show(art, +n.dataset.i); else { const i = spokeAt(e); i < 0 ? hideTip() : show(art, i); }
 });
 for (const [ev, on] of [["pointerover", true], ["pointerout", false]]) list.addEventListener(ev, e => { const s = e.pointerType !== "touch" && e.target.closest(".sim"); if (s) overlay(s.closest("article"), on ? $("[data-cmp]", s).dataset.cmp : pressed(s.closest("article"))); });
@@ -118,9 +120,13 @@ const ROWS = [["Category", d => [d.clock ? "Epigenetic clocks" : "Other indices"
   ["Trained on", d => d.group, ["Chronological age", "Biological aging", "Disease, frailty and mortality", "Traits and exposures", "Cellular aging", "Development"]],
   ["Tissue", d => d.tissue, ["Blood", "Saliva", "Buccal", "Skin", "Brain", "Many tissues", "Cord blood", "Placenta", "Cell culture"]]];
 const chosen = ROWS.map(() => new Set()), find = $("#find"), plain = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[-_]/g, " ");
-const TEXT = Object.fromEntries(I.map(d => [d.id, plain([d.id, d.name, d.long, d.find, d.outcome, d.trained, d.group, d.tissue, d.clock ? "epigenetic clock" : "", VERA.papers[d.doi].authors, VERA.papers[d.doi].year, d.doi].join(" ")) + " " + [d.name, d.id].join(" ").toLowerCase()]));
-const fits = (d, skip) => ROWS.every((r, k) => k === skip || !chosen[k].size || r[1](d).some(v => chosen[k].has(v))) && plain(find.value).split(/\s+/).every(w => TEXT[d.id].includes(w));
+const TEXT = Object.fromEntries(I.map(d => [d.id, plain([d.id, d.name, d.long, d.find, d.outcome, d.trained, d.group, d.tissue, d.clock ? "epigenetic clock" : "", d.papers.map(([v, doi]) => [v, VERA.papers[doi].authors, VERA.papers[doi].year, doi].join(" "))].join(" ")) + " " + [d.name, d.id].join(" ").toLowerCase()]));
+const fits = (d, skip) => ROWS.every((r, k) => k === skip || !chosen[k].size || r[1](d).some(v => chosen[k].has(v))) && (phrase ? phrase.test(TEXT[d.id]) : plain(find.value).split(/\s+/).every(w => TEXT[d.id].includes(w)));
+/* "epigenetic-g": a single letter after another word is searched as part of the whole phrase, if that phrase exists */
+let phrase = null;
+function setPhrase() { const q = plain(find.value).trim(), r = /\s\S(\s|$)/.test(q) ? new RegExp("(^|\\s)" + q.replace(/[^\w\s]/g, "\\$&") + "(\\s|$)") : null; phrase = r && I.some(d => r.test(TEXT[d.id])) ? r : null; }
 function apply() {
+  setPhrase();
   const S = I.filter(d => fits(d)), ids = new Set(S.map(d => d.id)), any = chosen.some(c => c.size) || find.value.trim();
   hideTip(); for (const d of I) { $(`#gallery [href="#${CSS.escape(d.id)}"]`).hidden = !ids.has(d.id); document.getElementById(d.id).hidden = !ids.has(d.id); }
   $$(".row").forEach((r, k) => { const G = I.filter(d => fits(d, k)); $$("button", r).forEach(b => { const n = G.filter(d => ROWS[k][1](d).includes(b.value)).length, on = chosen[k].has(b.value); b.setAttribute("aria-pressed", on); b.disabled = !n && !on; $("i", b).textContent = n; }); });
@@ -138,7 +144,7 @@ const reveal = id => { const a = byId[id] && document.getElementById(id); if (a 
 addEventListener("hashchange", () => reveal(decodeURIComponent(location.hash.slice(1))));
 
 /* Start */
-$("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a href="#${esc(d.id)}" style="--c:${d.colour}">${mini(d)}${esc(d.name).replace(/([a-z\d])(?=[A-Z][a-z])/g, "$1<wbr>")}</a>`).join("");
+$("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a href="#${esc(d.id)}" style="--c:${d.colour}">${mini(d)}${d.name.includes(" ") ? esc(d.name) : esc(d.name).replace(/([a-z\d])(?=[A-Z][a-z])/g, "$1<wbr>")}</a>`).join("");
 list.innerHTML = I.map(section).join("");
 const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + (wide.matches || !on.length ? "" : `<div class="names" aria-label="Traits above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
 wide.addEventListener("change", draw); key(); draw(); apply(); if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();

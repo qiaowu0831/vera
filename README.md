@@ -12,6 +12,8 @@ An index is included when it was trained on an outcome, its weights are public, 
 
 Indices can be filtered by category, by what they were trained on, and by tissue. The category "Epigenetic clocks" covers indices built to measure biological age or the pace of aging, including clocks trained on chronological age.
 
+Each index has the name used in the paper that developed it. If the paper gives no name, its own description of the index is used, with the first author where needed.
+
 ## How the plots are made
 
 * **Associations.** EWAS Atlas (Li et al., 2019, https://doi.org/10.1093/nar/gky1027; Xiong et al., 2022, https://doi.org/10.1093/nar/gkab972), downloaded on 27 December 2026. Studies in blood with at least 100 people and associations with p < 1e-7: 769 studies, 445 publications, 66,073 CpGs.
