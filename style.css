@@ -88,6 +88,9 @@ details{font-size:15px;margin-top:14px;grid-column:1/-1}summary{cursor:pointer;c
 #gallery .area{stroke-width:2.6}#gallery .edge{stroke-width:1.4}
 #tip{position:absolute;z-index:5;max-width:270px;background:var(--ink);color:var(--bg);border-radius:11px;padding:9px 13px 10px;font-size:14px;line-height:1.4;pointer-events:none}#tip b{display:block;font-size:15px}
 
+#up{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:4;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--ring);box-shadow:0 2px 14px var(--shade);color:var(--soft)}#up:hover{color:var(--accent);border-color:var(--accent)}
+#up svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
 footer{border-top:1px solid var(--line);padding:36px var(--gap) 44px;font-size:14px;line-height:1.5;color:var(--soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;max-width:1180px;margin:0 auto}
 footer p{margin:0 0 12px}
 
@@ -97,4 +100,4 @@ footer p{margin:0 0 12px}
   #gallery{gap:10px 2px}#gallery a{width:84px}#gallery svg{width:70px;height:70px}#gallery a{font-size:12px;padding:6px 2px}
   .four{grid-template-columns:minmax(0,1fr);gap:20px}#how{padding-top:50px;padding-bottom:44px}.rail #railText{display:none}.rail select{width:auto;flex:1}dl{grid-template-columns:88px minmax(0,1fr);gap:7px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.stage form,.rail,nav,#gallery{display:none!important}article{break-inside:avoid}}
+@media print{.stage form,.rail,nav,#gallery,#up{display:none!important}article{break-inside:avoid}}

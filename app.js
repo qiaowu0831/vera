@@ -82,7 +82,7 @@ function section(d) {
 }
 function table(d) {
   const o = d.z.map((_, i) => i).sort((a, b) => d.z[b] - d.z[a]);
-  return `<table><thead><tr><th scope="col">${go ? "Process" : "Trait"}</th><th scope="col">${WORDS.Unit} of the index</th><th scope="col">Expected by chance</th><th scope="col">p</th><th scope="col">p, corrected</th><th scope="col">${WORDS.col}</th><th scope="col">${go ? "GO term" : "Publications"}</th></tr></thead><tbody>${o.map(i => `<tr${d.s[i] === 2 ? ' class="on"' : ""}><td>${esc(T[i].name)}</td><td>${d.x[i]}</td><td>${ex(d.e[i])}</td><td>${pv(d.p[i]).replace("= ", "")}</td><td>${pv(d.q[i]).replace("= ", "")}</td><td>${num(go ? T[i].size : T[i].cpgs)}</td><td>${go ? `<a href="https://amigo.geneontology.org/amigo/term/${T[i].id}" target="_blank" rel="noopener">${T[i].id}</a>` : T[i].publications}</td></tr>`).join("")}</tbody></table>`;
+  return `<table><thead><tr><th scope="col">${go ? "Process" : "Trait"}</th><th scope="col">${WORDS.Unit} of the index</th><th scope="col">Expected by chance</th><th scope="col">p</th><th scope="col">p, corrected</th><th scope="col">${WORDS.col}</th><th scope="col">${go ? "GO term" : "Publications"}</th></tr></thead><tbody>${o.map(i => `<tr${d.s[i] === 2 ? ' class="on"' : ""}><td>${esc(T[i].name)}</td><td>${d.x[i]}</td><td>${ex(d.e[i])}</td><td>${pv(d.p[i]).replace("= ", "")}</td><td>${pv(d.q[i]).replace("= ", "")}</td><td>${num(go ? T[i].size : T[i].cpgs)}</td><td>${go ? `<a href="https://www.ebi.ac.uk/QuickGO/term/${T[i].id}" target="_blank" rel="noopener">${T[i].id}</a>` : T[i].publications}</td></tr>`).join("")}</tbody></table>`;
 }
 const ex = v => v < .05 ? "< 0.1" : v < 10 ? v.toFixed(1) : Math.round(v);
 
@@ -150,6 +150,9 @@ $("#jump").addEventListener("change", e => { if (e.target.value) location.hash =
 /* A link to an index that is filtered out (for example from "Most similar") clears the filters first */
 const reveal = id => { const a = byId[id] && document.getElementById(id); if (a && a.hidden) { clear(); a.scrollIntoView(); } };
 addEventListener("hashchange", () => reveal(decodeURIComponent(location.hash.slice(1))));
+
+/* Back to top: shown once the headline is out of view */
+new IntersectionObserver(([e]) => { $("#up").hidden = e.isIntersecting; }).observe($(".pitch"));
 
 /* Start */
 $("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a href="#${esc(d.id)}" style="--c:${d.colour}">${mini(d)}${d.name.includes(" ") ? esc(d.name) : esc(d.name).replace(/([a-z\d])(?=[A-Z][a-z])/g, "$1<wbr>")}</a>`).join("");
