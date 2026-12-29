@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vera: what epigenetic indices capture</title>
-<meta name="description" content="Spider plots for published epigenetic clocks and other epigenetic indices, showing which traits have been reported for their CpGs in epigenome-wide association studies.">
+<meta name="description" content="Spider plots for epigenetic clocks and other epigenetic indices, showing which traits have been reported for their CpGs in epigenome-wide association studies.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="logo/vera-icon.svg?v=2">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header>
   <a class="brand" href="./" aria-label="Vera, start page">
-    <svg class="logo" viewBox="5 52 196 54" aria-hidden="true"><g stroke="var(--accent)" stroke-width="3.8" stroke-linejoin="round"><path d="M11 60.2H55L33 98Z" fill="var(--accent)" fill-opacity=".35"/><circle cx="11" cy="60.2" r="5.8" fill="var(--accent)" stroke="none"/><circle cx="55" cy="60.2" r="5.8" fill="var(--accent)" stroke="none"/><circle cx="33" cy="98" r="4.3" fill="var(--bg)"/></g><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M71.5 80H109.5A19.6 19.6 0 1 0 103.5 94"/><path d="M128 102.1V57.9M128 77A17 17 0 0 1 145 60"/><circle cx="178" cy="80" r="20"/><path d="M198 57.9V102.1"/></g></svg>
+    <svg class="logo" viewBox="5 52 196 54" aria-hidden="true"><g id="vera"><g stroke="var(--accent)" stroke-width="3.8" stroke-linejoin="round"><path d="M11 60.2H55L33 98Z" fill="var(--accent)" fill-opacity=".35"/><circle cx="11" cy="60.2" r="5.8" fill="var(--accent)" stroke="none"/><circle cx="55" cy="60.2" r="5.8" fill="var(--accent)" stroke="none"/><circle cx="33" cy="98" r="4.3" fill="var(--hole,var(--bg))"/></g><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M71.5 80H109.5A19.6 19.6 0 1 0 103.5 94"/><path d="M128 102.1V57.9M128 77A17 17 0 0 1 145 60"/><circle cx="178" cy="80" r="20"/><path d="M198 57.9V102.1"/></g></g></svg>
     <span class="full"><b>V</b>iews of <b>E</b>pigenetic indices through <b>R</b>eported <b>A</b>ssociations</span>
   </a>
   <nav><a href="#how">How to read</a><a href="#about">About</a></nav>
@@ -22,8 +22,9 @@
 <main>
   <div class="stage">
     <div class="pitch">
+      <svg class="logo mark" viewBox="5 52 196 54" aria-hidden="true"><use href="#vera"/></svg>
       <h1>What do epigenetic <br>indices capture?</h1>
-      <p>Vera looks up the CpGs of <span id="total">54</span> published indices in 769 epigenome-wide association studies and shows which traits they have been linked to.</p>
+      <p>Vera looks up the CpGs of <span id="total">55</span> indices in 769 epigenome-wide association studies and shows which traits they have been linked to.</p>
     </div>
     <form id="filter" autocomplete="off">
       <label class="hide" for="find">Find an index</label>
@@ -56,20 +57,20 @@
 
 <footer id="about">
   <div>
-    <p><b>Indices.</b> An index is included when it was trained on an outcome, its weights are public, and at least ten of its CpGs have been reported in the studies used here. Scores that only average CpGs or reuse weights from an association study are not included. The category "Epigenetic clocks" covers indices built to measure biological age or the pace of aging, including clocks trained on chronological age.</p>
-    <p><b>Names.</b> Each index has the name used in the paper that developed it. If the paper gives no name, its own description of the index is used, with the first author where needed. Versions with exactly the same CpGs share a section.</p>
+    <p><b>Indices.</b> An index is included when it was trained on an outcome and at least ten of its CpGs have been reported in the studies used here. The weights are public for all indices except BetaClockQW, a new clock that is not published yet. Scores that only average CpGs or reuse weights from an association study are not included. The category "Epigenetic clocks" covers indices built to measure biological age or the pace of aging, including clocks trained on chronological age.</p>
+    <p><b>Names.</b> Each index has the name used by the authors who developed it. If their paper gives no name, the name is the most common one in the papers that cite it. Versions with exactly the same CpGs share a section.</p>
     <p><b>Traits.</b> Associations come from the <a href="https://ngdc.cncb.ac.cn/ewas/atlas" target="_blank" rel="noopener">EWAS Atlas</a> (<a href="https://doi.org/10.1093/nar/gky1027" target="_blank" rel="noopener">Li et al., 2019</a>; <a href="https://doi.org/10.1093/nar/gkab972" target="_blank" rel="noopener">Xiong et al., 2022</a>), downloaded on 27 December 2026: 769 studies from 445 publications, in blood, with at least 100 people, and p &lt; .0000001. They cover 66,073 CpGs. Similar trait names were grouped. A trait is included with at least ten CpGs and two publications. Age, sex and ancestry are left out.</p>
     <p><b>Test.</b> One-sided exact hypergeometric test. The comparison group is all reported CpGs that the index could have selected, given the array it was trained on. Correction for 32 traits per index follows Benjamini and Hochberg, and a trait needs at least two CpGs. For indices with more than 5,000 CpGs, the 2,000 CpGs with the largest weights are used.</p>
   </div>
   <div>
     <p><b>Limits.</b> The plots show where the CpGs of an index have been reported before. They do not show what causes what, and they do not show how well an index predicts a trait. The direction and size of the weights are not used. One CpG can count for several traits. Some traits rest on few or small studies, and some indices were trained in cohorts that also took part in these studies. All studies are in blood, so results for indices from other tissues need more care. No enriched trait can also mean that few CpGs of the index have been reported.</p>
-    <p><b>Weights.</b> Taken from the original papers and from the R package methylCIPHER, the PC-Clocks files and Biolearn. This site shows results only and contains no weights or CpG lists.</p>
+    <p><b>Weights.</b> For the published indices, taken from the original papers and from the R package methylCIPHER, the PC-Clocks files and Biolearn. This site shows results only and contains no weights or CpG lists.</p>
     <p><b>Privacy.</b> Vera has no cookies, no forms that send data and no visitor statistics. It is hosted by GitHub, which logs visitors' internet addresses for security.</p>
     <p><b>Name.</b> Vera is the Latin word for true.</p>
     <p class="copyright">Copyright 2026, Qiao Wu, who created and maintains Vera.</p>
   </div>
 </footer>
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

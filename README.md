@@ -2,17 +2,17 @@
 
 **V**iews of **E**pigenetic indices through **R**eported **A**ssociations
 
-Vera shows which traits have been reported for the CpGs of published epigenetic clocks and other epigenetic indices. Each index has an interactive spider plot with 32 traits, its paper, its number of CpGs and the three indices with the most similar profile.
+Vera shows which traits have been reported for the CpGs of epigenetic clocks and other epigenetic indices. Each index has an interactive spider plot with 32 traits, its paper, its number of CpGs and the three indices with the most similar profile.
 
 Website: https://qiaowu0831.github.io/vera/
 
 ## Which indices are included
 
-An index is included when it was trained on an outcome, its weights are public, and at least ten of its CpGs have been reported in the studies used here. Scores that only average CpGs or reuse weights from an epigenome-wide association study (EWAS) are not included.
+An index is included when it was trained on an outcome and at least ten of its CpGs have been reported in the studies used here. The weights are public for all indices except BetaClockQW, a new clock that is not published yet. Scores that only average CpGs or reuse weights from an epigenome-wide association study (EWAS) are not included.
 
 Indices can be filtered by category, by what they were trained on, and by tissue. The category "Epigenetic clocks" covers indices built to measure biological age or the pace of aging, including clocks trained on chronological age.
 
-Each index has the name used in the paper that developed it. If the paper gives no name, its own description of the index is used, with the first author where needed.
+Each index has the name used by the authors who developed it. If their paper gives no name, the name is the most common one in the papers that cite it.
 
 ## How the plots are made
 

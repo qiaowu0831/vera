@@ -41,6 +41,10 @@ function spider(d, wide) {
     + (wide ? names(d, cx, cy, R, H) : "") + `</svg>`;
 }
 
+/* The same legend under every plot, in the colour of the index */
+const icon = s => `<svg viewBox="0 0 16 16" aria-hidden="true">${s}</svg>`;
+const LEGEND = `<ul class="legend" aria-label="Legend"><li class="wide">Further out: more CpGs reported for the trait than expected by chance</li><li>${icon('<circle class="d2" cx="8" cy="8" r="5"/>')}<span><b>Bold</b>: enriched, corrected p &lt; .05</span></li><li>${icon('<circle class="d1" cx="8" cy="8" r="4.4"/>')}<span><i>Regular</i>: p &lt; .05, not corrected</span></li><li>Grey: above chance, not significant</li><li>${icon('<circle class="zero" cx="8" cy="8" r="7"/>')}Chance, p = .50</li><li>${icon('<circle class="disk" cx="8" cy="8" r="8"/>')}p &gt; .05</li></ul>`;
+
 function key() {
   const z = [2, .9, .2, -.6, -.2, .3, 1.2, 2.6, 4.9, 6.4, 4.4, 3], n = z.length, cx = 118, cy = 130, R = 100, p = (r, i, o = 0) => { const a = 2 * Math.PI * (i + o) / n - Math.PI / 2; return [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(a))]; };
   const line = (r, deg, y, t) => { const a = deg * Math.PI / 180; return `<path class="lead" style="stroke:var(--chance)" d="M${f1(cx + r * Math.cos(a))} ${f1(cy + r * Math.sin(a))}L${cx + R + 12} ${y}"/><text x="${cx + R + 16}" y="${y + 4.7}">${t}</text>`; };
@@ -65,7 +69,7 @@ function section(d) {
   return `<article id="${esc(d.id)}" style="--c:${d.colour}"><div class="plot"></div><div class="info">
   <h2>${esc(d.name)}</h2><p class="long">${esc(d.long)}</p><p class="sum">${esc(summary(d))}</p>
   <dl><dt>Trained on</dt><dd>${esc(d.outcome)}</dd><dt>Trained in</dt><dd>${esc(d.trained)}</dd><dt>Method</dt><dd>${esc(d.method)}</dd>
-  <dt>Paper</dt><dd>${versions(d, (p, doi) => `${esc(p.title)}. ${esc(p.journal)}, ${p.year}.<br><a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">doi.org/${esc(doi)}</a>`)}</dd>
+  <dt>Paper</dt><dd>${versions(d, (p, doi) => !doi.startsWith("10.") ? esc(p.title) : `${esc(p.title)}. ${esc(p.journal)}, ${p.year}.<br><a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">doi.org/${esc(doi)}</a>`)}</dd>
   <dt>Authors</dt><dd class="authors">${versions(d, (p, doi, k) => authors(p, k))}</dd>
   <dt>CpGs</dt><dd>${num(d.cpgs)} in the index</dd><dt>CpGs tested</dt><dd>${num(d.tested)}${d.used < d.cpgs ? ` of the ${num(d.used)} with the largest weights` : ""}<small>Reported for any trait in the studies used here</small></dd>
   <dt>Most similar</dt><dd><ul class="sims">${d.similar.map(([k, r]) => `<li class="sim" style="--c:${byId[k].colour}"><a href="#${esc(k)}">${esc(byId[k].name)}</a><span>r = ${r.toFixed(2).replace(/^0/, "")}</span><button type="button" data-cmp="${esc(k)}" aria-pressed="false" aria-label="Show ${esc(byId[k].name)} in this plot">Overlay</button></li>`).join("")}</ul>${none ? `<small>No trait stands out here, so similarity rests on small differences.</small>` : ""}</dd>
@@ -81,7 +85,7 @@ const ex = v => v < .05 ? "< 0.1" : v < 10 ? v.toFixed(1) : Math.round(v);
 /* Point at a spoke, tap it, or use the arrow keys */
 const tip = $("#tip"); let live = null;
 function show(art, i) {
-  const d = byId[art.id], svg = $(".plot svg", art); if (live && live.art !== art) hideTip();
+  const d = byId[art.id], svg = $(".plot>svg", art); if (live && live.art !== art) hideTip();
   live = { art, i }; $$(".spoke", svg).forEach((e, k) => e.classList.toggle("on", k === i)); $$("circle[class^=d]:not(.disk)", svg).forEach((e, k) => e.classList.toggle("big", k === i && d.s[k] > 0));
   $$(".name", art).forEach(e => e.classList.toggle("on", +e.dataset.i === i)); svg.classList.toggle("dim", d.z[i] > 0);
   tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} CpGs, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : d.z[i] > 0 ? "Above chance, not significant" : "Not above chance"}`;
@@ -89,21 +93,21 @@ function show(art, i) {
   let left = b.left + x * k + 16, top = b.top + y * k - t.height - 12; if (left + t.width > document.documentElement.clientWidth - 8) left = Math.max(8, b.left + x * k - t.width - 16); if (top < 56) top = b.top + y * k + 16;
   tip.style.left = left + scrollX + "px"; tip.style.top = top + scrollY + "px";
 }
-function hideTip() { if (!live) return; const s = $(".plot svg", live.art); if (s) { $$(".on,.big", live.art).forEach(e => { if (e.closest(".plot")) e.classList.remove("on", "big"); }); s.classList.remove("dim"); } tip.hidden = true; live = null; }
+function hideTip() { if (!live) return; const s = $(".plot>svg", live.art); if (s) { $$(".on,.big", live.art).forEach(e => { if (e.closest(".plot")) e.classList.remove("on", "big"); }); s.classList.remove("dim"); } tip.hidden = true; live = null; }
 function spokeAt(e) {
-  const n = e.target.closest?.(".name"); if (n) return +n.dataset.i; const svg = e.target.closest?.(".plot svg"); if (!svg) return -1;
+  const n = e.target.closest?.(".name"); if (n) return +n.dataset.i; const svg = e.target.closest?.(".plot>svg"); if (!svg) return -1;
   const b = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / b.width, [cx, cy, R] = svg.dataset.c.split(",").map(Number), x = (e.clientX - b.left) * k - cx, y = (e.clientY - b.top) * k - cy, r = Math.hypot(x, y);
   return r > R + 12 || r < 8 ? -1 : (Math.round((Math.atan2(y, x) + Math.PI / 2) / (2 * Math.PI) * N) + N) % N;
 }
 const list = $("#list");
 list.addEventListener("pointermove", e => { if (e.pointerType === "touch") return; const i = spokeAt(e); i < 0 ? hideTip() : (!live || live.i !== i || live.art !== e.target.closest("article")) && show(e.target.closest("article"), i); });
 list.addEventListener("pointerleave", hideTip);
-list.addEventListener("focusin", e => { if (e.target.matches(".plot svg:focus-visible")) show(e.target.closest("article"), 0); });
+list.addEventListener("focusin", e => { if (e.target.matches(".plot>svg:focus-visible")) show(e.target.closest("article"), 0); });
 list.addEventListener("focusout", hideTip);
-list.addEventListener("keydown", e => { if (!e.target.matches(".plot svg")) return; const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === "Escape") return hideTip(); if (!s) return; e.preventDefault(); show(e.target.closest("article"), ((live ? live.i : -s) + s + N) % N); });
+list.addEventListener("keydown", e => { if (!e.target.matches(".plot>svg")) return; const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (e.key === "Escape") return hideTip(); if (!s) return; e.preventDefault(); show(e.target.closest("article"), ((live ? live.i : -s) + s + N) % N); });
 function overlay(art, id) {
   const g = $(".cmp", art); if (!g) return; if (!id) { g.innerHTML = ""; return; }
-  const [cx, cy, R] = $(".plot svg", art).dataset.c.split(",").map(Number); g.innerHTML = `<polygon class="over" style="--o:${byId[id].colour}" points="${shape(byId[id], cx, cy, R)}"/>`;
+  const [cx, cy, R] = $(".plot>svg", art).dataset.c.split(",").map(Number); g.innerHTML = `<polygon class="over" style="--o:${byId[id].colour}" points="${shape(byId[id], cx, cy, R)}"/>`;
 }
 const pressed = art => $("[data-cmp][aria-pressed=true]", art)?.dataset.cmp;
 list.addEventListener("click", e => {
@@ -146,5 +150,5 @@ addEventListener("hashchange", () => reveal(decodeURIComponent(location.hash.sli
 /* Start */
 $("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a href="#${esc(d.id)}" style="--c:${d.colour}">${mini(d)}${d.name.includes(" ") ? esc(d.name) : esc(d.name).replace(/([a-z\d])(?=[A-Z][a-z])/g, "$1<wbr>")}</a>`).join("");
 list.innerHTML = I.map(section).join("");
-const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + (wide.matches || !on.length ? "" : `<div class="names" aria-label="Traits above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
+const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + LEGEND + (wide.matches || !on.length ? "" : `<div class="names" aria-label="Traits above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
 wide.addEventListener("change", draw); key(); draw(); apply(); if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
