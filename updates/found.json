@@ -1,0 +1,165 @@
+{
+ "until": "2026-12-28",
+ "papers": [
+  {
+   "title": "MetaClock unifies epigenetic aging clocks for improved prediction of chronological and biological age",
+   "link": "https://doi.org/10.64898/2026.12.01.770688",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "An epithelial-derived epigenetic clock reveals pathway-level aging mechanisms in chronic lung disease.",
+   "link": "https://doi.org/10.1038/s41514-026-00487-2",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "EpiHydra : Robust Multi-Clock Epigenetic Age Estimation via Foundation Model Adaptation",
+   "link": "https://doi.org/10.64898/2026.12.08.771391",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Hidden reuse of DNA methylation arrays across public datasets can inflate apparent epigenetic clock accuracy",
+   "link": "https://doi.org/10.21203/rs.3.rs-11898022/v1",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Interpretable epigenetic clock links aging pathways and disease-specific methylation profiles.",
+   "link": "https://doi.org/10.1038/s41514-026-00476-5",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "A Four-Site Salivary CD300LG Methylation Signature of Self-Reported Smoking and Its Comparison with AHRR",
+   "link": "https://doi.org/10.20944/preprints202611.2755.v1",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Intrinsic capacity tracks DNA methylation clocks of biological ageing and is modifiable by omega-3 supplementation: a geroscience-anchored secondary analysis of the DO-HEALTH 2×2×2 factorial randomised controlled trial.",
+   "link": "https://doi.org/10.1007/s11357-026-02701-1",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Social adversity, epigenetic ageing and the Framingham Risk Score: an investigation in the US My Body My Story and Multi-Ethnic Study of Atherosclerosis populations.",
+   "link": "https://doi.org/10.1136/jech-2025-225781",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Metabolic obesity phenotypes and their association with biomarkers of aging: The INStitute for Prevention healthy agIng and medicine REjuvenative - INSPIRE-T cohort.",
+   "link": "https://doi.org/10.1016/j.clnu.2026.106880",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "IFIH1 as a trained immunity-associated biomarker of renal fibrosis and dysfunction in chronic kidney disease.",
+   "link": "https://doi.org/10.1016/j.intimp.2026.117738",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Childhood Poverty and Epigenetic Aging in Fourteen Clocks: A Multiverse Analysis of the Future of Families and Child Wellbeing Study",
+   "link": "https://doi.org/10.64898/2026.12.03.26369597",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Expanding the scope of a longstanding aging cohort in rural Malawi: Integration of DNA methylation data into the Malawi Longitudinal Study of Families and Health",
+   "link": "https://doi.org/10.21203/rs.3.rs-11962265/v1",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Associations of cannabis use with epigenetic biomarkers of ageing and cognition: A comparison of adolescents and adults",
+   "link": "https://doi.org/10.21203/rs.3.rs-11869695/v1",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Associations of Systems‐based Dna Methylation Clocks with Cognitive Impairment and Blood‐based Biomarkers of Alzheimer’s Disease",
+   "link": "https://europepmc.org/article/PMC/PMC13868696",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Epigenetic Aging and Biomarkers of Cardiac Stress and Myocardial Injury in US Adults Without Cardiovascular Disease",
+   "link": "https://doi.org/10.64898/2026.12.06.26369796",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Calculating the number of epigenetic age tests needed to differentiate interventional signal from noise in cohorts and individuals",
+   "link": "https://doi.org/10.64898/2026.11.27.769739",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Epigenetic Age Acceleration in Breast Tumors: Concordance Across DNA Methylation Clocks and Associations with Tumor, Lifestyle, and Adiposity Factors.",
+   "link": "https://doi.org/10.1158/1055-9965.EPI-26-1215",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Decoupling chronological-age signal from mortality signal across first and second-generation epigenetic clocks.",
+   "link": "https://doi.org/10.1016/j.archger.2026.106513",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "HIV persistence and antiretroviral therapy are associated with distinct immune aging trajectories.",
+   "link": "https://doi.org/10.1371/journal.pbio.3004143",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Integrative Effects of Telomere Length, Epigenetic Age, and Mitochondrial DNA Abundance in Alzheimer Disease.",
+   "link": "https://doi.org/10.1212/NXG.0000000000200455",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Dissecting the associations of cardiovascular health, biological aging, and blood DNA methylation signatures with chronic respiratory disease risk.",
+   "link": "https://doi.org/10.1186/s13148-026-02248-0",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Body mass-associated DNA methylation patterns in heart failure are linked to metabolic and inflammatory pathways.",
+   "link": "https://doi.org/10.1186/s12933-026-03474-9",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Schizophrenia Methylation Score and Long-Term Negative Symptoms.",
+   "link": "https://doi.org/10.1001/jamanetworkopen.2026.46782",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Distinct epigenetic signatures in pluripotent stem cells shape DNA methylome reprogramming of the human germ line in vitro.",
+   "link": "https://doi.org/10.1038/s44318-026-00979-7",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Machine learning and single-cell approaches identify an NAD metabolism-related signature for predicting immunotherapy outcomes.",
+   "link": "https://doi.org/10.1016/j.gendis.2026.102308",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Predicting zoonotic potential of Streptococcus suis using pan-GWAS-based machine learning.",
+   "link": "https://doi.org/10.1080/21505594.2026.2774556",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Epigenome-wide association study in Asian cohort identifies novel DNA methylation markers for carotid intima-media thickness.",
+   "link": "https://doi.org/10.1186/s13148-026-02245-3",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "DeHierTAD: A novel algorithm for decoding deeply hierarchical TADs using Hi-C data.",
+   "link": "https://doi.org/10.1371/journal.pgen.1012394",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Characterization of DNA methylation profiles obtained from long-read sequencing of 12,983 All of Us participants",
+   "link": "https://doi.org/10.64898/2026.12.02.770950",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Identification of a DNA methylation episignature in Xia-Gibbs syndrome",
+   "link": "https://doi.org/10.21203/rs.3.rs-11652440/v1",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Identification of Adverse Childhood Experiences Predictors, using Machine Learning techniques",
+   "link": "https://doi.org/10.64898/2026.11.27.26369095",
+   "listed": "2026-12-29"
+  },
+  {
+   "title": "Parent-of-origin classification for diploid genomes using Pooch",
+   "link": "https://doi.org/10.64898/2026.11.23.767630",
+   "listed": "2026-12-29"
+  }
+ ]
+}
