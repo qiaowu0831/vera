@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vera: what epigenetic indices capture</title>
+<meta name="description" content="Spider plots for published epigenetic clocks and other epigenetic indices, showing which traits have been reported for their CpGs in epigenome-wide association studies.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="logo/vera-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="Vera, start page">
+    <svg class="logo" viewBox="4 31 204 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M11 40L36 100L61 40" stroke-linejoin="round"/><circle cx="11" cy="40" r="5.5" fill="var(--dot)" stroke="none"/><circle cx="61" cy="40" r="5.5" fill="var(--dot)" stroke="none"/><path d="M71.5 80H109.5A19.6 19.6 0 1 0 103.5 94"/><path d="M128 102.1V57.9M128 77A17 17 0 0 1 145 60"/><circle cx="178" cy="80" r="20"/><path d="M198 57.9V102.1"/></g></svg>
+    <span class="full"><b>V</b>iews of <b>E</b>pigenetic indices through <b>R</b>eported <b>A</b>ssociations</span>
+  </a>
+  <nav><a href="#how">How to read</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="pitch">
+      <h1>What do epigenetic <br>indices capture?</h1>
+      <p>Vera looks up the CpGs of <span id="total">54</span> published indices in 769 epigenome-wide association studies and shows which traits they have been linked to.</p>
+    </div>
+    <form id="filter" autocomplete="off">
+      <label class="hide" for="find">Find an index</label>
+      <input type="search" id="find" placeholder="Find an index, outcome or author">
+      <div id="rows"></div>
+      <p class="bar"><span id="count" aria-live="polite"></span><button type="button" class="text" id="clear" hidden>Clear filters</button></p>
+    </form>
+    <div id="gallery" aria-label="All indices. Choose one to see its plot."></div>
+    <p id="none" hidden>No index fits this combination.</p>
+  </div>
+
+  <section id="how">
+    <h2>How to read the plots</h2>
+    <div class="how">
+      <div id="key"></div>
+      <div class="four">
+        <div><h3>One spoke per trait</h3><p>Each plot shows the same 32 traits in the same place. Traits that behave alike across indices are neighbours.</p></div>
+        <div><h3>Further out means more</h3><p>The more CpGs of the index have been reported for a trait, compared with chance, the further out the shape reaches.</p></div>
+        <div><h3>Names mark enriched traits</h3><p>A filled dot and a name mean that the trait is enriched after correction for all 32 traits. Point at any spoke to see the others.</p></div>
+        <div><h3>Similar indices</h3><p>Each index is compared with all others across the 32 traits. The three with the highest correlation are listed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail" id="rail"><span id="railText"></span><a href="#filter">Change filter</a><label class="hide" for="jump">Go to an index</label><select id="jump"></select></div>
+  <div id="list"></div>
+</main>
+
+<div id="tip" role="status" hidden></div>
+
+<footer id="about">
+  <div>
+    <p><b>Indices.</b> An index is included when it was trained on an outcome, its weights are public, and at least ten of its CpGs have been reported in the studies used here. Scores that only average CpGs or reuse weights from an association study are not included. The category "Epigenetic clocks" covers indices built to measure biological age or the pace of aging, including clocks trained on chronological age.</p>
+    <p><b>Traits.</b> Associations come from the <a href="https://ngdc.cncb.ac.cn/ewas/atlas" target="_blank" rel="noopener">EWAS Atlas</a> (<a href="https://doi.org/10.1093/nar/gky1027" target="_blank" rel="noopener">Li et al., 2019</a>; <a href="https://doi.org/10.1093/nar/gkab972" target="_blank" rel="noopener">Xiong et al., 2022</a>), downloaded on 27 December 2026: 769 studies from 445 publications, in blood, with at least 100 people, and p &lt; .0000001. They cover 66,073 CpGs. Similar trait names were grouped. A trait is included with at least ten CpGs and two publications. Age, sex and ancestry are left out.</p>
+    <p><b>Test.</b> One-sided exact hypergeometric test. The comparison group is all reported CpGs that the index could have selected, given the array it was trained on. Correction for 32 traits per index follows Benjamini and Hochberg, and a trait needs at least two CpGs. For indices with more than 5,000 CpGs, the 2,000 CpGs with the largest weights are used.</p>
+  </div>
+  <div>
+    <p><b>Limits.</b> The plots show where the CpGs of an index have been reported before. They do not show what causes what, and they do not show how well an index predicts a trait. The direction and size of the weights are not used. One CpG can count for several traits. Some traits rest on few or small studies, and some indices were trained in cohorts that also took part in these studies. All studies are in blood, so results for indices from other tissues need more care. No enriched trait can also mean that few CpGs of the index have been reported.</p>
+    <p><b>Weights.</b> Taken from the original papers and from the R package methylCIPHER, the PC-Clocks files and Biolearn. This site shows results only and contains no weights or CpG lists.</p>
+    <p><b>Privacy.</b> Vera has no cookies, no forms that send data and no visitor statistics. It is hosted by GitHub, which logs visitors' internet addresses for security.</p>
+    <p><b>Name.</b> Vera is the Latin word for true.</p>
+    <p class="copyright">Copyright 2026, Qiao Wu, who created and maintains Vera.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
