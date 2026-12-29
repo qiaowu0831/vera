@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vera: epigenetic indices by Gene Ontology</title>
+<meta name="description" content="Spider plots for epigenetic clocks and other epigenetic indices, showing which Gene Ontology processes the genes at their CpGs belong to.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f131a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="logo/vera-icon.svg?v=2">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="Vera, main page">
+    <svg class="logo" viewBox="5 52 196 54" aria-hidden="true"><g id="vera"><g stroke="var(--accent)" stroke-width="3.8" stroke-linejoin="round"><path d="M11 60.2H55L33 98Z" fill="var(--accent)" fill-opacity=".35"/><circle cx="11" cy="60.2" r="5.8" fill="var(--accent)" stroke="none"/><circle cx="55" cy="60.2" r="5.8" fill="var(--accent)" stroke="none"/><circle cx="33" cy="98" r="4.3" fill="var(--hole,var(--bg))"/></g><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M71.5 80H109.5A19.6 19.6 0 1 0 103.5 94"/><path d="M128 102.1V57.9M128 77A17 17 0 0 1 145 60"/><circle cx="178" cy="80" r="20"/><path d="M198 57.9V102.1"/></g></g></svg>
+    <span class="full"><b>V</b>iews of <b>E</b>pigenetic indices through <b>R</b>eported <b>A</b>ssociations</span>
+  </a>
+  <nav><a href="#how">How to read</a><a href="#about">About</a></nav>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="pitch">
+      <svg class="logo mark" viewBox="5 52 196 54" aria-hidden="true"><use href="#vera"/></svg>
+      <h1>Epigenetic indices <br>by Gene Ontology</h1>
+      <p>This page takes the genes at the CpGs of <span id="total">54</span> indices and shows which of 32 broad biological processes they belong to.</p>
+      <a class="other" href="./">Back to traits from association studies</a>
+    </div>
+    <form id="filter" autocomplete="off">
+      <label class="hide" for="find">Find an index</label>
+      <input type="search" id="find" placeholder="Find an index, outcome or author">
+      <div id="rows"></div>
+      <p class="bar"><span id="count" aria-live="polite"></span><button type="button" class="text" id="clear" hidden>Clear filters</button></p>
+    </form>
+    <div id="gallery" aria-label="All indices. Choose one to see its plot."></div>
+    <p id="none" hidden>No index fits this combination.</p>
+  </div>
+
+  <section id="how">
+    <h2>How to read the plots</h2>
+    <div class="how">
+      <div id="key"></div>
+      <div class="four">
+        <div><h3>One spoke per process</h3><p>Every plot has the same order. Clockwise from the top, processes are ranked by how many genes they have, from signaling (4,636) to cilium organization (367).</p></div>
+        <div><h3>Further out means more</h3><p>The more genes of the index belong to a process, compared with chance, the further out the shape reaches. Each gene counts once.</p></div>
+        <div><h3>Three kinds of names</h3><p>Processes above chance are named. <b>Bold</b> with a filled dot: enriched after correction for all 32 processes. Regular with an open dot: p &lt; .05 before correction. Grey: above chance, but not significant.</p></div>
+        <div><h3>Similar indices</h3><p>Each index is compared with all others across the 32 processes. The three with the highest correlation are listed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail" id="rail"><span id="railText"></span><a href="#filter">Change filter</a><label class="hide" for="jump">Go to an index</label><select id="jump"></select></div>
+  <div id="list"></div>
+</main>
+
+<div id="tip" role="status" hidden></div>
+
+<footer id="about">
+  <div>
+    <p><b>Indices.</b> An index is included when it was trained on an outcome and its CpGs lie in at least ten genes with a known process. The Zhang mortality risk score has only three such genes and is left out. The weights are public for all indices except BetaClockQW, a new clock that is not published yet. Scores that only average CpGs or reuse weights from an association study are not included. The category "Epigenetic clocks" covers indices built to measure biological age or the pace of aging, including clocks trained on chronological age.</p>
+    <p><b>Names.</b> Each index has the name used by the authors who developed it. If their paper gives no name, the name is the most common one in the papers that cite it. Versions with exactly the same CpGs share a section.</p>
+    <p><b>Processes.</b> The 32 processes with the most genes in the <a href="https://geneontology.org/docs/go-subset-guide/" target="_blank" rel="noopener">generic GO subset</a>, a short list of broad processes made by the <a href="https://geneontology.org" target="_blank" rel="noopener">Gene Ontology</a> Consortium (<a href="https://doi.org/10.1038/75556" target="_blank" rel="noopener">Ashburner et al., 2000</a>). The choice does not depend on the results. Ontology release of 26 July 2026 and human annotations of 5 January 2026. A process includes the genes of its more specific processes, and one gene can belong to several processes.</p>
+    <p><b>Genes.</b> A CpG belongs to the genes that Illumina lists for it. CpGs with more than three genes are left out. Each gene counts once per index, however many of its CpGs the index has. Only genes with a known process count.</p>
+    <p><b>Test.</b> One-sided exact test against random CpGs that the index could have selected, given the array it was trained on, with the same number of genes. Genes with many CpGs are reached more often by chance, and the test accounts for this. Correction for 32 processes per index follows Benjamini and Hochberg, and an enriched process needs at least two genes. For indices with more than 5,000 CpGs, the 2,000 CpGs with the largest weights are used.</p>
+  </div>
+  <div>
+    <p><b>Limits.</b> The plots show what the genes near the CpGs of an index are known for. They do not show that the CpGs change these genes or processes, and the direction and size of the weights are not used. The processes are broad and share genes, so they are not independent. Well-studied genes have more annotations. No enriched process can also mean that the index has few genes.</p>
+    <p><b>Weights.</b> For the published indices, taken from the original papers and from the R package methylCIPHER, the PC-Clocks files and Biolearn. This site shows results only and contains no weights or CpG lists.</p>
+    <p><b>Privacy.</b> Vera has no cookies, no forms that send data and no visitor statistics. It is hosted by GitHub, which logs visitors' internet addresses for security.</p>
+    <p><b>Name.</b> Vera is the Latin word for true.</p>
+    <p class="copyright">Copyright 2026, Qiao Wu, who created and maintains Vera.</p>
+  </div>
+</footer>
+<script src="data.js?v=4"></script>
+<script src="go-data.js?v=1"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>

@@ -29,7 +29,8 @@ nav{display:flex;gap:28px;white-space:nowrap;flex-shrink:0}nav a{color:var(--sof
 .stage{background:var(--panel);border-radius:32px;margin:0 var(--gap);padding:clamp(36px,7vh,68px) 28px 36px}
 .pitch{text-align:center}
 h1{font-weight:300;font-size:clamp(36px,5vw,60px);line-height:1.1;letter-spacing:-.025em}
-.pitch p{color:var(--soft);font-size:19px;max-width:660px;margin:16px auto 30px;text-wrap:balance}
+.pitch p{color:var(--soft);font-size:19px;max-width:660px;margin:16px auto 0;text-wrap:balance}
+.other{display:inline-block;margin:18px 0 30px;border:1px solid var(--ring);border-radius:20px;padding:4px 16px;font-size:15px;color:var(--soft);text-decoration:none}.other:hover{color:var(--ink);border-color:var(--soft)}
 form{max-width:920px;margin:0 auto;background:var(--card);border-radius:18px;box-shadow:0 1px 2px var(--shade),0 12px 40px var(--shade)}
 #find{width:100%;background:none;border:0;padding:17px 22px 15px;border-radius:18px 18px 0 0;display:block;outline-offset:-2px;appearance:none}
 ::placeholder{color:var(--soft);opacity:1}

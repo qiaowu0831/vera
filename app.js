@@ -1,5 +1,9 @@
 "use strict";
-const T = VERA.traits, I = VERA.indices, N = T.length, byId = Object.fromEntries(I.map(d => [d.id, d]));
+/* The GO page loads go-data.js after data.js: same indices, other results. WORDS holds the words that differ between the two pages. */
+const go = typeof GO === "object", T = go ? GO.traits : VERA.traits, I = go ? VERA.indices.filter(d => GO.indices[d.id]).map(d => ({ ...d, ...GO.indices[d.id] })) : VERA.indices;
+const WORDS = go ? { trait: "process", traits: "processes", unit: "genes", Unit: "Genes", col: "Genes in the process", far: "Further out: more genes in the process than expected by chance", tested: "Genes at its CpGs with a known GO process" }
+  : { trait: "trait", traits: "traits", unit: "CpGs", Unit: "CpGs", col: "CpGs reported in all studies", far: "Further out: more CpGs reported for the trait than expected by chance", tested: "Reported for any trait in the studies used here" };
+const N = T.length, byId = Object.fromEntries(I.map(d => [d.id, d]));
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = n => n.toLocaleString("en-US"), f1 = v => Math.round(v * 10) / 10;
@@ -33,7 +37,7 @@ function names(d, cx, cy, R, H) {
 function spider(d, wide) {
   const W = wide ? 720 : 360, H = wide ? 500 : 352, cx = W / 2, cy = H / 2, R = wide ? 206 : 166, r = wide ? 5 : 4.4;
   const on = d.s.map((s, i) => s === 2 ? T[i].name : "").filter(Boolean);
-  return `<svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(`Spider plot of ${d.name} with ${N} traits. ` + (on.length ? "Enriched: " + on.join(", ") + "." : "No trait is enriched.") + " Use the arrow keys to read each trait.")}" data-c="${cx},${cy},${R}">`
+  return `<svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(`Spider plot of ${d.name} with ${N} ${WORDS.traits}. ` + (on.length ? "Enriched: " + on.join(", ") + "." : `No ${WORDS.trait} is enriched.`) + " Use the arrow keys to read each " + WORDS.trait + ".")}" data-c="${cx},${cy},${R}">`
     + `<circle class="disk" cx="${cx}" cy="${cy}" r="${f1(rad(1.645, R))}"/><circle class="edge" cx="${cx}" cy="${cy}" r="${R}"/>`
     + T.map((t, i) => { const [x, y] = at(cx, cy, R, i); return `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; }).join("")
     + `<polygon class="area" points="${shape(d, cx, cy, R)}"/><circle class="zero" cx="${cx}" cy="${cy}" r="${f1(rad(0, R))}"/><g class="cmp"></g>`
@@ -43,20 +47,20 @@ function spider(d, wide) {
 
 /* The same legend under every plot, in the colour of the index */
 const icon = s => `<svg viewBox="0 0 16 16" aria-hidden="true">${s}</svg>`;
-const LEGEND = `<ul class="legend" aria-label="Legend"><li class="wide">Further out: more CpGs reported for the trait than expected by chance</li><li>${icon('<circle class="d2" cx="8" cy="8" r="5"/>')}<span><b>Bold</b>: enriched, corrected p &lt; .05</span></li><li>${icon('<circle class="d1" cx="8" cy="8" r="4.4"/>')}<span><i>Regular</i>: p &lt; .05, not corrected</span></li><li>Grey: above chance, not significant</li><li>${icon('<circle class="zero" cx="8" cy="8" r="7"/>')}Chance, p = .50</li><li>${icon('<circle class="disk" cx="8" cy="8" r="8"/>')}p &gt; .05</li></ul>`;
+const LEGEND = `<ul class="legend" aria-label="Legend"><li class="wide">${WORDS.far}</li><li>${icon('<circle class="d2" cx="8" cy="8" r="5"/>')}<span><b>Bold</b>: enriched, corrected p &lt; .05</span></li><li>${icon('<circle class="d1" cx="8" cy="8" r="4.4"/>')}<span><i>Regular</i>: p &lt; .05, not corrected</span></li><li>Grey: above chance, not significant</li><li>${icon('<circle class="zero" cx="8" cy="8" r="7"/>')}Chance, p = .50</li><li>${icon('<circle class="disk" cx="8" cy="8" r="8"/>')}p &gt; .05</li></ul>`;
 
 function key() {
   const z = [2, .9, .2, -.6, -.2, .3, 1.2, 2.6, 4.9, 6.4, 4.4, 3], n = z.length, cx = 118, cy = 130, R = 100, p = (r, i, o = 0) => { const a = 2 * Math.PI * (i + o) / n - Math.PI / 2; return [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(a))]; };
   const line = (r, deg, y, t) => { const a = deg * Math.PI / 180; return `<path class="lead" style="stroke:var(--chance)" d="M${f1(cx + r * Math.cos(a))} ${f1(cy + r * Math.sin(a))}L${cx + R + 12} ${y}"/><text x="${cx + R + 16}" y="${y + 4.7}">${t}</text>`; };
-  $("#key").innerHTML = `<svg viewBox="0 0 340 296" role="img" aria-label="Key. Dashed ring: chance, p = .50. Edge of the grey disk: p = .05. Outer rings: smaller p values. Filled dot: p below .05 after correction for all traits. Open dot: p below .05 before correction."><circle class="disk" cx="${cx}" cy="${cy}" r="${f1(rad(1.645, R))}"/><circle class="edge" cx="${cx}" cy="${cy}" r="${R}"/><circle class="edge" cx="${cx}" cy="${cy}" r="${f1(rad(4.753, R))}"/>${z.map((_, i) => { const [x, y] = p(R, i); return `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; }).join("")}<polygon class="area" points="${z.map((v, i) => p(rad(v, R), i).join()).join(" ")}"/><circle class="zero" cx="${cx}" cy="${cy}" r="${f1(rad(0, R))}"/>${z.map((v, i) => { const s = v > 2.3 ? 2 : v > 1.7 ? 1 : 0, [x, y] = p(rad(v, R), i); return `<circle class="d${s}" cx="${x}" cy="${y}" r="4"/>`; }).join("")}${line(rad(4.753, R), -20, 100, "p = .000001")}${line(rad(1.645, R), 0, 130, "p = .05")}${line(rad(0, R), 30, 160, "p = .50, chance")}<circle class="d2" cx="26" cy="262" r="4.6"/><text x="38" y="266.7">p &lt; .05, corrected for all traits</text><circle class="d1" cx="26" cy="284" r="4"/><text x="38" y="288.7">p &lt; .05, not corrected</text></svg>`;
+  $("#key").innerHTML = `<svg viewBox="0 0 340 296" role="img" aria-label="Key. Dashed ring: chance, p = .50. Edge of the grey disk: p = .05. Outer rings: smaller p values. Filled dot: p below .05 after correction for all ${WORDS.traits}. Open dot: p below .05 before correction."><circle class="disk" cx="${cx}" cy="${cy}" r="${f1(rad(1.645, R))}"/><circle class="edge" cx="${cx}" cy="${cy}" r="${R}"/><circle class="edge" cx="${cx}" cy="${cy}" r="${f1(rad(4.753, R))}"/>${z.map((_, i) => { const [x, y] = p(R, i); return `<line class="spoke" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`; }).join("")}<polygon class="area" points="${z.map((v, i) => p(rad(v, R), i).join()).join(" ")}"/><circle class="zero" cx="${cx}" cy="${cy}" r="${f1(rad(0, R))}"/>${z.map((v, i) => { const s = v > 2.3 ? 2 : v > 1.7 ? 1 : 0, [x, y] = p(rad(v, R), i); return `<circle class="d${s}" cx="${x}" cy="${y}" r="4"/>`; }).join("")}${line(rad(4.753, R), -20, 100, "p = .000001")}${line(rad(1.645, R), 0, 130, "p = .05")}${line(rad(0, R), 30, 160, "p = .50, chance")}<circle class="d2" cx="26" cy="262" r="4.6"/><text x="38" y="266.7">p &lt; .05, corrected for all ${WORDS.traits}</text><circle class="d1" cx="26" cy="284" r="4"/><text x="38" y="288.7">p &lt; .05, not corrected</text></svg>`;
 }
 
 /* One section per index */
-const low = s => /^(HIV|Parkinson)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+const low = s => /^(HIV|Parkinson|DNA|mRNA)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
 function summary(d) {
   const on = d.s.map((s, i) => [i, s]).filter(a => a[1] === 2).map(a => a[0]).sort((a, b) => d.z[b] - d.z[a]), n = on.length;
-  if (!n) return `None of the ${N} traits is enriched.`;
-  return `${n} of ${N} traits ${n === 1 ? "is" : "are"} enriched${n < 4 ? ":" : ", led by"} ${on.slice(0, 3).map(i => low(T[i].name)).join(", ")}.`;
+  if (!n) return `None of the ${N} ${WORDS.traits} is enriched.`;
+  return `${n} of ${N} ${WORDS.traits} ${n === 1 ? "is" : "are"} enriched${n < 4 ? ":" : ", led by"} ${on.slice(0, 3).map(i => low(T[i].name)).join(", ")}.`;
 }
 /* An index has one paper, or one per version when versions share a section */
 const versions = (d, f) => d.papers.map(([v, doi], k) => `<div class="v">${v ? `<b>${esc(v)}</b><br>` : ""}<span>${f(VERA.papers[doi], doi, k)}</span></div>`).join("");
@@ -71,14 +75,14 @@ function section(d) {
   <dl><dt>Trained on</dt><dd>${esc(d.outcome)}</dd><dt>Trained in</dt><dd>${esc(d.trained)}</dd><dt>Method</dt><dd>${esc(d.method)}</dd>
   <dt>Paper</dt><dd>${versions(d, (p, doi) => !doi.startsWith("10.") ? esc(p.title) : `${esc(p.title)}. ${esc(p.journal)}, ${p.year}.<br><a href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">doi.org/${esc(doi)}</a>`)}</dd>
   <dt>Authors</dt><dd class="authors">${versions(d, (p, doi, k) => authors(p, k))}</dd>
-  <dt>CpGs</dt><dd>${num(d.cpgs)} in the index</dd><dt>CpGs tested</dt><dd>${num(d.tested)}${d.used < d.cpgs ? ` of the ${num(d.used)} with the largest weights` : ""}<small>Reported for any trait in the studies used here</small></dd>
-  <dt>Most similar</dt><dd><ul class="sims">${d.similar.map(([k, r]) => `<li class="sim" style="--c:${byId[k].colour}"><a href="#${esc(k)}">${esc(byId[k].name)}</a><span>r = ${r.toFixed(2).replace(/^0/, "")}</span><button type="button" data-cmp="${esc(k)}" aria-pressed="false" aria-label="Show ${esc(byId[k].name)} in this plot">Overlay</button></li>`).join("")}</ul>${none ? `<small>No trait stands out here, so similarity rests on small differences.</small>` : ""}</dd>
+  <dt>CpGs</dt><dd>${num(d.cpgs)} in the index</dd><dt>${WORDS.Unit} tested</dt><dd>${num(d.tested)}${d.used < d.cpgs ? go ? `, from the ${num(d.used)} CpGs with the largest weights` : ` of the ${num(d.used)} with the largest weights` : ""}<small>${WORDS.tested}</small></dd>
+  <dt>Most similar</dt><dd><ul class="sims">${d.similar.map(([k, r]) => `<li class="sim" style="--c:${byId[k].colour}"><a href="#${esc(k)}">${esc(byId[k].name)}</a><span>r = ${r.toFixed(2).replace(/^0/, "")}</span><button type="button" data-cmp="${esc(k)}" aria-pressed="false" aria-label="Show ${esc(byId[k].name)} in this plot">Overlay</button></li>`).join("")}</ul>${none ? `<small>No ${WORDS.trait} stands out here, so similarity rests on small differences.</small>` : ""}</dd>
   ${d.note ? `<dt>Note</dt><dd>${esc(d.note)}</dd>` : ""}</dl></div>
-  <details><summary>All ${N} traits as a table</summary><div class="scroll"></div></details></article>`;
+  <details><summary>All ${N} ${WORDS.traits} as a table</summary><div class="scroll"></div></details></article>`;
 }
 function table(d) {
   const o = d.z.map((_, i) => i).sort((a, b) => d.z[b] - d.z[a]);
-  return `<table><thead><tr><th scope="col">Trait</th><th scope="col">CpGs of the index</th><th scope="col">Expected by chance</th><th scope="col">p</th><th scope="col">p, corrected</th><th scope="col">CpGs reported in all studies</th><th scope="col">Publications</th></tr></thead><tbody>${o.map(i => `<tr${d.s[i] === 2 ? ' class="on"' : ""}><td>${esc(T[i].name)}</td><td>${d.x[i]}</td><td>${ex(d.e[i])}</td><td>${pv(d.p[i]).replace("= ", "")}</td><td>${pv(d.q[i]).replace("= ", "")}</td><td>${num(T[i].cpgs)}</td><td>${T[i].publications}</td></tr>`).join("")}</tbody></table>`;
+  return `<table><thead><tr><th scope="col">${go ? "Process" : "Trait"}</th><th scope="col">${WORDS.Unit} of the index</th><th scope="col">Expected by chance</th><th scope="col">p</th><th scope="col">p, corrected</th><th scope="col">${WORDS.col}</th><th scope="col">${go ? "GO term" : "Publications"}</th></tr></thead><tbody>${o.map(i => `<tr${d.s[i] === 2 ? ' class="on"' : ""}><td>${esc(T[i].name)}</td><td>${d.x[i]}</td><td>${ex(d.e[i])}</td><td>${pv(d.p[i]).replace("= ", "")}</td><td>${pv(d.q[i]).replace("= ", "")}</td><td>${num(go ? T[i].size : T[i].cpgs)}</td><td>${go ? `<a href="https://amigo.geneontology.org/amigo/term/${T[i].id}" target="_blank" rel="noopener">${T[i].id}</a>` : T[i].publications}</td></tr>`).join("")}</tbody></table>`;
 }
 const ex = v => v < .05 ? "< 0.1" : v < 10 ? v.toFixed(1) : Math.round(v);
 
@@ -88,7 +92,7 @@ function show(art, i) {
   const d = byId[art.id], svg = $(".plot>svg", art); if (live && live.art !== art) hideTip();
   live = { art, i }; $$(".spoke", svg).forEach((e, k) => e.classList.toggle("on", k === i)); $$("circle[class^=d]:not(.disk)", svg).forEach((e, k) => e.classList.toggle("big", k === i && d.s[k] > 0));
   $$(".name", art).forEach(e => e.classList.toggle("on", +e.dataset.i === i)); svg.classList.toggle("dim", d.z[i] > 0);
-  tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} CpGs, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : d.z[i] > 0 ? "Above chance, not significant" : "Not above chance"}`;
+  tip.innerHTML = `<b>${esc(T[i].name)}</b>${d.x[i]} of ${num(d.tested)} ${WORDS.unit}, ${ex(d.e[i])} expected by chance<br>p ${esc(pv(d.p[i]))}, corrected p ${esc(pv(d.q[i]))}<br>${d.s[i] === 2 ? "Enriched" : d.s[i] === 1 ? "Not enriched after correction" : d.z[i] > 0 ? "Above chance, not significant" : "Not above chance"}`;
   tip.hidden = false; const b = svg.getBoundingClientRect(), [cx, cy, R] = svg.dataset.c.split(",").map(Number), k = b.width / svg.viewBox.baseVal.width, [x, y] = at(cx, cy, rad(d.z[i], R), i), t = tip.getBoundingClientRect();
   let left = b.left + x * k + 16, top = b.top + y * k - t.height - 12; if (left + t.width > document.documentElement.clientWidth - 8) left = Math.max(8, b.left + x * k - t.width - 16); if (top < 56) top = b.top + y * k + 16;
   tip.style.left = left + scrollX + "px"; tip.style.top = top + scrollY + "px";
@@ -150,5 +154,5 @@ addEventListener("hashchange", () => reveal(decodeURIComponent(location.hash.sli
 /* Start */
 $("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a href="#${esc(d.id)}" style="--c:${d.colour}">${mini(d)}${d.name.includes(" ") ? esc(d.name) : esc(d.name).replace(/([a-z\d])(?=[A-Z][a-z])/g, "$1<wbr>")}</a>`).join("");
 list.innerHTML = I.map(section).join("");
-const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + LEGEND + (wide.matches || !on.length ? "" : `<div class="names" aria-label="Traits above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
+const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + LEGEND + (wide.matches || !on.length ? "" : `<div class="names" aria-label="${go ? "Processes" : "Traits"} above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
 wide.addEventListener("change", draw); key(); draw(); apply(); if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();

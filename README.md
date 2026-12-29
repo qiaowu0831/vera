@@ -25,16 +25,28 @@ Each index has the name used by the authors who developed it. If their paper giv
 * **Names.** All traits above chance (z > 0) are named. Bold: enriched after correction. Regular: p < .05 before correction. Grey: above chance, but not significant.
 * **Similarity.** Pearson correlation of the 32 z values of two indices.
 
+## The Gene Ontology page
+
+`go.html` shows the same indices with 32 biological processes from the Gene Ontology instead of traits. Design and rules are the same, with these differences:
+
+* **Processes.** The 32 processes with the most genes in the generic GO subset (goslim_generic), chosen without looking at the results. Ontology release of 26 July 2026, human annotations of 5 January 2026. A process includes the genes of its more specific processes.
+* **Genes instead of CpGs.** Genes come from the Illumina annotation. CpGs with more than three genes are left out. Each gene counts once per index, and only genes with a known process count. An index needs at least ten such genes, which leaves out the Zhang mortality risk score.
+* **Test.** One-sided exact test against random CpGs that the index could have selected, with the same number of genes. Genes with many CpGs are reached more often by chance, and the test accounts for this. An enriched process has at least two genes and a corrected p < .05.
+* **Order.** By the number of genes of the process, largest first.
+
+Gene Ontology data: Ashburner et al., 2000 (https://doi.org/10.1038/75556), https://geneontology.org, CC BY 4.0.
+
 ## What the plots do not show
 
-They do not show what causes what, or how well an index predicts a trait. The direction and size of the weights are not used, one CpG can count for several traits, and some traits rest on few or small studies. All studies are in blood, so results for indices from other tissues need more care.
+They do not show what causes what, or how well an index predicts a trait. The direction and size of the weights are not used, one CpG can count for several traits, and some traits rest on few or small studies. All studies are in blood, so results for indices from other tissues need more care. The Gene Ontology page shows what the genes near the CpGs are known for, not that the CpGs change these genes.
 
 ## Files
 
 | File | Content |
 |---|---|
-| `index.html`, `style.css`, `app.js` | The page. No build step and no external libraries. |
+| `index.html`, `go.html`, `style.css`, `app.js` | The two pages. No build step and no external libraries. |
 | `data.js` | Results and paper details for each index. No weights and no CpG lists. |
+| `go-data.js` | Results for the Gene Ontology page. No weights, no CpG lists and no gene names. |
 | `logo/` | Icon |
 
 Copyright 2026, Qiao Wu, who created and maintains Vera.
