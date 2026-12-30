@@ -51,7 +51,7 @@ They do not show what causes what, or how well an index predicts a trait. The di
 
 | File | Content |
 |---|---|
-| `index.html`, `go.html`, `style.css`, `app.js` | The two pages. No build step and no external libraries. |
+| `index.html`, `go.html`, `style.css`, `app.js` | The two pages. No build step. The only outside script is the visitor counter [GoatCounter](https://www.goatcounter.com/help/privacy), which counts visits and actions but never receives what is typed in the search box (last lines of `app.js`). |
 | `data.js` | Results and paper details for each index. No weights and no CpG lists. |
 | `tools/find_new_indices.py` | The monthly search for new indices. `updates/found.json` holds what has been listed. |
 | `go-data.js` | Results for the Gene Ontology page. No weights, no CpG lists and no gene names. |

@@ -160,3 +160,12 @@ $("#total").textContent = I.length; $("#gallery").innerHTML = I.map(d => `<a hre
 list.innerHTML = I.map(section).join("");
 const wide = matchMedia("(min-width:641px)"), draw = () => { hideTip(); for (const d of I) { const a = document.getElementById(d.id), on = d.s.map((s, i) => [s, i]).filter(o => d.z[o[1]] > 0); $(".plot", a).innerHTML = spider(d, wide.matches) + LEGEND + (wide.matches || !on.length ? "" : `<div class="names" aria-label="${go ? "Processes" : "Traits"} above chance">${on.map(o => `<button type="button" class="name n${o[0]}" data-i="${o[1]}">${esc(T[o[1]].short)}</button>`).join("")}</div>`); overlay(a, pressed(a)); } };
 wide.addEventListener("change", draw); key(); draw(); apply(); if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+
+/* Counting with GoatCounter: says that something was used, never what was typed. One visitor counts once in eight hours per action. */
+const tally = (what, title) => { try { const g = window.goatcounter; if (g && g.url && !g.filter()) navigator.sendBeacon(g.url({ path: "vera-" + what, title: "Vera: " + title, event: true })); } catch { /* the counter may be blocked */ } };
+const opened = () => { const d = byId[decodeURIComponent(location.hash.slice(1))]; if (d) tally("index-" + d.id, d.name); };
+addEventListener("hashchange", opened); addEventListener("load", () => setTimeout(opened, 1500));
+find.addEventListener("input", () => tally("search", "visitors who used the search box"), { once: true });
+$("#rows").addEventListener("click", e => { if (e.target.closest("button")) tally("filter", "visitors who used a filter"); });
+list.addEventListener("toggle", e => { if (e.target.open) tally("table", "visitors who opened a table"); }, true);
+list.addEventListener("click", e => { if (e.target.closest('a[href^="https://doi.org/"]')) tally("paper", "visitors who went to a paper"); });
