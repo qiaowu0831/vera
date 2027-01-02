@@ -1,5 +1,5 @@
 {
- "until": "2026-12-28",
+ "until": "2027-01-01",
  "papers": [
   {
    "title": "MetaClock unifies epigenetic aging clocks for improved prediction of chronological and biological age",
@@ -160,6 +160,51 @@
    "title": "Parent-of-origin classification for diploid genomes using Pooch",
    "link": "https://doi.org/10.64898/2026.11.23.767630",
    "listed": "2026-12-29"
+  },
+  {
+   "title": "Smoking and cessation, DNA methylation, and mortality.",
+   "link": "https://doi.org/10.1093/jnci/djag513",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "DNA Methylation–Derived Epigenetic Clocks Are Associated with Cognitive Performance in Older Adults",
+   "link": "https://europepmc.org/article/PMC/PMC13924402",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "Reliable Biomarkers for Geroscience: Evaluating the Stability of DNA Methylation Aging Clocks",
+   "link": "https://europepmc.org/article/PMC/PMC13921416",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "Keeping time: a predictive synchronization hypothesis of healthy aging.",
+   "link": "https://doi.org/10.3389/fnagi.2026.2034443",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "Subject-level conformal uncertainty quantification in forensic age estimation using DNA methylation and post-mortem interval estimation using microbial DNA.",
+   "link": "https://doi.org/10.1016/j.fsigen.2026.103649",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "DNA methylation changes in peripheral blood after kidney transplantation: associations with induction regimen and recipient age",
+   "link": "https://doi.org/10.64898/2026.12.24.776585",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "An Epigenetic Score of Cognitive Ability Predicts 6-year Cognitive Performance Independent of ADRD Biomarkers",
+   "link": "https://europepmc.org/article/PMC/PMC13923164",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "A DNA Methylation-Based Surrogate of Frailty Predicts Adverse Health Outcomes in Older Adults",
+   "link": "https://europepmc.org/article/PMC/PMC13925400",
+   "listed": "2027-01-02"
+  },
+  {
+   "title": "Systems Age: The First Epigenetic Multi-Organ Biomarker for Precision Geroscience and Aging Clinical Trials",
+   "link": "https://europepmc.org/article/PMC/PMC13922674",
+   "listed": "2027-01-02"
   }
  ]
 }
